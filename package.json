@@ -1,0 +1,14 @@
+{
+  "name": "launchpad-placement-portal",
+  "version": "1.0.0",
+  "description": "Launchpad: a placement and internship portal built with HTML, CSS and JavaScript (Full Stack Development mini project).",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": ["placement", "internship", "portal", "html", "css", "javascript"],
+  "license": "MIT"
+}
