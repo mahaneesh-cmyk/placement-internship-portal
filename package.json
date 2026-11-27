@@ -6,10 +6,16 @@
   "scripts": {
     "start": "node server.js"
   },
- "engines": {
-  "node": "22.x"
-}
+  "engines": {
+    "node": "22.x"
   },
-  "keywords": ["placement", "internship", "portal", "html", "css", "javascript"],
+  "keywords": [
+    "placement",
+    "internship",
+    "portal",
+    "html",
+    "css",
+    "javascript"
+  ],
   "license": "MIT"
 }
