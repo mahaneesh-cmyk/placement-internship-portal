@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in: Launchpad</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js"></script>
+</head>
+<body class="auth">
+  <div class="auth-wrap">
+    <a class="brand" href="login.html">Launchpad</a>
+    <div class="auth-box">
+      <h1 id="title">Welcome back</h1>
+      <p class="muted" id="sub">Log in to see your dashboard.</p>
+
+      <form id="authForm" novalidate>
+        <label id="nameRow" hidden>Full name <input id="name" autocomplete="name"></label>
+        <label>Email <input id="email" type="email" autocomplete="email"></label>
+        <label>Password <input id="password" type="password" autocomplete="current-password"></label>
+        <p class="error" id="error" role="alert"></p>
+        <button class="btn" id="submitBtn">Log in</button>
+      </form>
+
+      <p class="switch"><span id="switchText">New here?</span> <button class="link" id="switch" type="button">Create an account</button></p>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let mode = "login";                                   // "login" or "register"
+    if (currentUser()) location.replace("index.html");    // already logged in: go straight to the dashboard
+
+    // Switch between the login view and the create-account view
+    $("switch").onclick = () => {
+      mode = mode === "login" ? "register" : "login";
+      const reg = mode === "register";
+      $("title").textContent = reg ? "Create your account" : "Welcome back";
+      $("sub").textContent = reg ? "It takes less than a minute." : "Log in to see your dashboard.";
+      $("submitBtn").textContent = reg ? "Create account" : "Log in";
+      $("switchText").textContent = reg ? "Already have an account?" : "New here?";
+      $("switch").textContent = reg ? "Log in" : "Create an account";
+      $("nameRow").hidden = !reg;
+      $("error").textContent = "";
+    };
+
+    $("authForm").onsubmit = (e) => {
+      e.preventDefault();
+      const name = $("name").value.trim(), email = $("email").value.trim().toLowerCase(), password = $("password").value;
+      const users = getUsers(), reg = mode === "register";
+      const error =
+        reg && name.length < 3 ? "Enter your full name." :
+        !/^\S+@\S+\.\S+$/.test(email) ? "Enter a valid email address." :
+        password.length < 6 ? "Password must be at least 6 characters." :
+        reg && users[email] ? "This email already has an account. Please log in." :
+        !reg && (!users[email] || users[email].password !== password) ? "Wrong email or password." : "";
+      $("error").textContent = error;
+      if (error) return;
+
+      if (reg) {
+        users[email] = { name, password, phone: "", branch: "", cgpa: "" };
+        saveUsers(users);
+      }
+      localStorage.setItem(SESSION_KEY, email);
+      location.href = "index.html";                       // go to the dashboard
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Launchpad: Placements and Internships</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#top">Launchpad</a>
+    <nav>
+      <a href="#jobs">Opportunities</a>
+      <a href="#applications">My applications <span class="badge" id="badge">0</span></a>
+      <a href="profile.html">Profile</a>
+      <button id="logout">Log out</button>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <h1 id="hello">Welcome back.</h1>
+    <p>Find your next job or internship. Check your eligibility and apply in under a minute.</p>
+    <input id="search" type="search" placeholder="Search by role, company, skill or city" aria-label="Search openings">
+    <div class="filters">
+      <button class="chip active" data-type="All">All</button>
+      <button class="chip" data-type="Job">Jobs</button>
+      <button class="chip" data-type="Internship">Internships</button>
+    </div>
+    <div class="stats">
+      <div><b id="sOpen">0</b> open now</div>
+      <div><b id="sApplied">0</b> applied</div>
+      <div><b id="sSoon">0</b> closing within 5 days</div>
+    </div>
+  </section>
+
+  <main>
+    <h2 id="jobs">Open opportunities <small id="count"></small></h2>
+    <div class="grid" id="list"></div>
+    <h2 id="applications">My applications</h2>
+    <div id="appList"></div>
+  </main>
+
+  <!-- One popup, two views: opening details, then the application form -->
+  <dialog id="dialog">
+    <button class="close" aria-label="Close">&times;</button>
+    <div id="details"></div>
+    <form id="form" hidden novalidate>
+      <h3 id="formTitle"></h3>
+      <label>Full name <input name="name" autocomplete="name"></label>
+      <label>Email <input name="email" type="email" autocomplete="email"></label>
+      <label>Phone (10 digits) <input name="phone" inputmode="numeric" maxlength="10"></label>
+      <label>CGPA (0 to 10) <input name="cgpa" type="number" step="0.01"></label>
+      <label>Branch
+        <select name="branch">
+          <option value="">Select your branch</option>
+          <option>CSE</option><option>ISE</option><option>ECE</option><option>EEE</option><option>ME</option>
+        </select>
+      </label>
+      <p class="error" id="error" role="alert"></p>
+      <button class="btn">Submit application</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

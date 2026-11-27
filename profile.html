@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your profile: Launchpad</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">Launchpad</a>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="profile.html">Profile</a>
+      <button id="logout">Log out</button>
+    </nav>
+  </header>
+
+  <main class="narrow">
+    <div class="who">
+      <div class="avatar" id="initial"></div>
+      <div>
+        <h1 id="pName"></h1>
+        <p class="muted" id="pEmail"></p>
+      </div>
+    </div>
+
+    <p class="summary"><b id="applied">0</b> applications sent. <a href="index.html#applications">View them on the dashboard</a></p>
+
+    <form class="card" id="profileForm" novalidate>
+      <h2>Your details</h2>
+      <p class="muted">These are filled into every application, so you do not have to type them again.</p>
+      <label>Full name <input name="name" autocomplete="name"></label>
+      <label>Phone (10 digits) <input name="phone" inputmode="numeric" maxlength="10"></label>
+      <label>CGPA (0 to 10) <input name="cgpa" type="number" step="0.01"></label>
+      <label>Branch
+        <select name="branch">
+          <option value="">Select your branch</option>
+          <option>CSE</option><option>ISE</option><option>ECE</option><option>EEE</option><option>ME</option>
+        </select>
+      </label>
+      <p class="error" id="error" role="alert"></p>
+      <button class="btn">Save changes</button>
+    </form>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const user = requireLogin(), email = currentEmail();
+    const f = $("profileForm").elements;
+
+    // Fill the page with the saved details
+    function show() {
+      $("pName").textContent = user.name;
+      $("pEmail").textContent = email;
+      $("initial").textContent = (user.name[0] || "?").toUpperCase();
+      $("applied").textContent = JSON.parse(localStorage.getItem("launchpad_apps_" + email) || "[]").length;
+    }
+    show();
+    f.name.value = user.name; f.phone.value = user.phone; f.cgpa.value = user.cgpa; f.branch.value = user.branch;
+
+    $("profileForm").onsubmit = (e) => {
+      e.preventDefault();
+      const name = f.name.value.trim(), phone = f.phone.value.trim(), cgpa = f.cgpa.value, branch = f.branch.value;
+      const error =
+        name.length < 3 ? "Enter your full name." :
+        phone && !/^\d{10}$/.test(phone) ? "Phone must be 10 digits." :
+        cgpa && !(cgpa >= 0 && cgpa <= 10) ? "CGPA must be between 0 and 10." : "";
+      $("error").textContent = error;
+      if (error) return;
+
+      Object.assign(user, { name, phone, cgpa, branch });          // update the details
+      const users = getUsers();
+      users[email] = user;
+      saveUsers(users);
+      show();
+      $("toast").textContent = "Profile saved.";
+      $("toast").classList.add("show");
+      setTimeout(() => $("toast").classList.remove("show"), 2500);
+    };
+
+    $("logout").onclick = logout;
+  </script>
+</body>
+</html>
